@@ -10,8 +10,8 @@ const qs=Object.values(state.quiz);$("#quizScore").textContent=qs.length?`Kuis: 
 let streak=0;for(let i=0;;i++){const d=new Date(Date.now()-i*864e5).toDateString();if(state.days.includes(d))streak++;else if(i>0)break;}
 $("#streak").textContent="Rangkaian hari: "+streak;}
 $("#resetBtn").onclick=()=>{if(confirm("Atur ulang semua progres?")){state={done:{},quiz:{},days:[today]};save();progress();renderList();renderQuiz();}};
-$("#roadmapGrid").innerHTML=TRACKS.map((t,i)=>`<div class="card"><span class="tag">Jalur ${i+1}</span><h3>${t.name}</h3><p>${t.desc}</p><p>${t.topics.join(" · ")}</p></div>`).join("");
-$("#filters").innerHTML=[{id:"all",name:"Semua"},...TRACKS].map(t=>`<button data-f="${t.id}" class="${t.id==="all"?"active":""}">${t.name}</button>`).join("");
+$("#roadmapGrid").innerHTML=TRACKS.map((t,i)=>`<div class="card"><span class="tag">${t.sem}</span><h3>${t.name}</h3><p>${t.desc}</p><p>${t.topics.join(" · ")}</p></div>`).join("");
+$("#filters").innerHTML=[{id:"all",name:"Semua"},...TRACKS].map(t=>`<button data-f="${t.id}" class="${t.id==="all"?"active":""}">${t.short||t.name}</button>`).join("");
 document.querySelectorAll("#filters button").forEach(b=>b.onclick=()=>{filter=b.dataset.f;document.querySelectorAll("#filters button").forEach(x=>x.classList.toggle("active",x===b));renderList();});
 function renderList(){$("#challengeList").innerHTML=CHALLENGES.filter(c=>filter==="all"||c.track===filter).map(c=>`<button class="item ${current&&current.id===c.id?"active":""}" data-id="${c.id}">${state.done[c.id]?'<span class="done">Selesai</span> · ':""}${c.title}<small>${TRACKS.find(t=>t.id===c.track).name} · ${c.level}</small></button>`).join("");
 document.querySelectorAll(".item").forEach(b=>b.onclick=()=>openChallenge(b.dataset.id));}
